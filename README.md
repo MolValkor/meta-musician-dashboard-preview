@@ -2,7 +2,7 @@
 
 Public preview of The Meta Musician business dashboard, built as a single static page.
 
-**This copy is sample data only.** The numbers you see on first load are made-up practice figures, not real results. The page is marked `noindex` so search engines should not list it.
+**This copy is sample data only.** The numbers you see on first load are made-up practice figures, not real results. The page is marked `noindex` so search engines should not list it. The default look is Paper (light), with a toggle for Stage (dark).
 
 Live preview: https://molvalkor.github.io/meta-musician-dashboard-preview/
 
