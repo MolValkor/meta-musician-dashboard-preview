@@ -21,10 +21,14 @@
 /* The Meta Musician · theme tokens
    Three visual directions (templates for all Meta Musician work):
      B Paper  — default light (this file's :root / [data-theme="paper"])
-     A Stage  — dark mode ([data-theme="stage"])
+     A Stage  — dark mode ([data-theme="stage"]) — COLOR TOKENS ONLY
      C Poster — documented and tokenized, not wired in the app ([data-theme="poster"])
    Hex values were sampled from /workspace/becca/dashboard-visuals/.
-   See docs/BRAND-THEMES.md. */
+   See docs/BRAND-THEMES.md.
+
+   Stage must not change layout. It only overrides color (and color-bearing
+   aliases such as --kpi-join). Radius, typography, fonts, spacing, and
+   shadows inherit from :root (Paper). */
 
 :root,
 [data-theme="paper"] {
@@ -71,6 +75,11 @@
   --kpi-join: 1px solid #e8e0d1;
   --hero-cents: #df4633;
   --focus: #df4633;
+  --sample-pill-bg: #e8e0d1;
+  --sample-pill-fg: #111111;
+  --observe-bg: #f3eee8;
+  --observe-fg: #111111;
+  --observe-label: #df4633;
 
   /* Fonts */
   --font-display: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -94,6 +103,9 @@
   --on-gold: var(--accent-text);
 }
 
+/* Stage is a COLOR-ONLY override of Paper. Do not set layout, display, grid,
+   size, margin, padding, font-size, font-weight, letter-spacing, or radius here.
+   Radius, typography, and fonts inherit from :root (Paper). */
 [data-theme="stage"] {
   --bg: #0a0a0a;
   --bg-elev: #0a0a0a;
@@ -122,10 +134,6 @@
   --dash-border: #5a544c;
   --sample-bg: transparent;
   --sample-text: #bcb4a4;
-  --radius: 14px;
-  --radius-sm: 10px;
-  --radius-pill: 999px;
-  --shadow: none;
   --header-bg: #0a0a0a;
   --nav-active-fg: #df4633;
   --nav-active-bg: transparent;
@@ -133,14 +141,12 @@
   --kpi-join: 1px solid #2a2623;
   --hero-cents: #df4633;
   --focus: #df4633;
+  --sample-pill-bg: #e8e0d1;
+  --sample-pill-fg: #111111;
+  --observe-bg: #df4633;
+  --observe-fg: #ffffff;
+  --observe-label: rgba(255, 255, 255, 0.85);
 
-  --font-display: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-label: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --font-script: "Great Vibes", "Palatino Linotype", cursive;
-
-  --head: var(--font-display);
-  --body: var(--font-body);
   --coral: var(--accent);
   --coral-txt: #f0a194;
   --coral-soft: #5a2e28;
@@ -199,6 +205,11 @@
   --kpi-join: none;
   --hero-cents: #ffffff;
   --focus: #df4633;
+  --sample-pill-bg: #e8e0d1;
+  --sample-pill-fg: #111111;
+  --observe-bg: #f3eee8;
+  --observe-fg: #111111;
+  --observe-label: #df4633;
   --font-display: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-label: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -479,15 +490,14 @@ header.top { display: none; }
   content: "SAMPLE";
   font-size: 10px;
   letter-spacing: 1.6px;
-  background: var(--cream);
-  color: var(--text);
+  background: var(--sample-pill-bg);
+  color: var(--sample-pill-fg);
   border-radius: 4px;
   padding: 3px 8px;
   font-weight: 600;
   font-family: var(--font-label);
   flex-shrink: 0;
 }
-[data-theme="stage"] .banner.sample::before { background: var(--cream); color: #111; }
 .banner .grow { flex: 1; }
 
 /* ---------- Filters / freshness ---------- */
@@ -605,17 +615,6 @@ header.top { display: none; }
   margin-bottom: 28px;
   border: 1px solid var(--line);
 }
-[data-theme="stage"] .kpi-strip {
-  gap: 12px;
-  background: transparent;
-  border: 0;
-  overflow: visible;
-}
-[data-theme="stage"] .kpi-strip .kpi {
-  background: var(--panel);
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-}
 .kpi {
   padding: 18px 20px 20px;
   border-right: var(--kpi-join);
@@ -682,44 +681,6 @@ header.top { display: none; }
 .stat .s { color: var(--muted); font-size: 13px; }
 .stat .s.warn, .stat .s.accent { color: var(--accent); }
 
-/* Hero all-time net (Stage emphasis, also used as a compact Paper alternative) */
-.hero-net { margin: 0 0 28px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-.hero-net .k {
-  font-family: var(--font-label);
-  font-size: 11px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 500;
-  margin-bottom: 8px;
-}
-.hero-money {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(56px, 8vw, 88px);
-  letter-spacing: -.05em;
-  line-height: .9;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-}
-.hero-money .cents { color: var(--hero-cents); }
-.hero-net .s { color: var(--muted); margin-top: 10px; font-size: 14px; }
-.hero-side { display: flex; gap: 36px; }
-.hero-side .item .k {
-  font-family: var(--font-label);
-  font-size: 11px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-.hero-side .item .v {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 28px;
-  letter-spacing: -.03em;
-  font-variant-numeric: tabular-nums;
-}
 
 .minis {
   display: grid;
@@ -951,15 +912,6 @@ code {
   margin: 0 0 6px;
   font-weight: 400;
 }
-[data-theme="stage"] .brief-greet {
-  font-family: var(--font-display);
-  font-weight: 750;
-  letter-spacing: -.04em;
-  color: var(--text);
-  font-size: clamp(36px, 5.5vw, 56px);
-}
-.brief-greet .name { display: none; }
-[data-theme="stage"] .brief-greet .name { display: inline; color: var(--accent); }
 .brief-name {
   font-family: var(--font-display);
   font-weight: 800;
@@ -970,7 +922,6 @@ code {
   margin: 0 0 14px;
   color: var(--text);
 }
-[data-theme="stage"] .brief-name { display: none; }
 .brief-sub {
   font-family: var(--font-label);
   font-size: 11px;
@@ -985,27 +936,22 @@ code {
   margin-top: 28px;
 }
 .observe {
-  background: var(--panel-2);
+  background: var(--observe-bg);
+  color: var(--observe-fg);
   border-radius: var(--radius);
   padding: 20px 22px;
   margin-bottom: 16px;
 }
-[data-theme="stage"] .observe {
-  background: var(--accent);
-  color: var(--accent-text);
-}
-[data-theme="stage"] .observe .k { color: rgba(255,255,255,.85); }
-[data-theme="stage"] .observe p { color: #fff; }
 .observe .k {
   font-family: var(--font-label);
   font-size: 11px;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--observe-label);
   font-weight: 500;
   margin-bottom: 10px;
 }
-.observe p { margin: 0; font-size: 20px; line-height: 1.35; font-weight: 550; letter-spacing: -.02em; color: var(--text); }
+.observe p { margin: 0; font-size: 20px; line-height: 1.35; font-weight: 550; letter-spacing: -.02em; color: var(--observe-fg); }
 .attention { list-style: none; padding: 0; margin: 0; }
 .attention li {
   display: grid;
@@ -1065,17 +1011,6 @@ footer.offline-foot {
   .brand { margin-bottom: 12px; }
 }
 
-.stage-only { display: none !important; }
-[data-theme="stage"] .stage-only { display: block !important; }
-[data-theme="stage"] section.stage-only.hero-net,
-[data-theme="stage"] .hero-net.stage-only { display: flex !important; }
-[data-theme="stage"] .paper-only { display: none !important; }
-[data-theme="stage"] .stat-row { grid-template-columns: repeat(5, 1fr); }
-[data-theme="stage"] .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); border-top: 0; padding: 16px 18px; }
-[data-theme="stage"] .stat.dashed { border: 1.5px dashed var(--dash-border); background: transparent; }
-@media (max-width: 1100px) {
-  [data-theme="stage"] .stat-row { grid-template-columns: 1fr 1fr; }
-}
 
 
 .drop {
@@ -3088,11 +3023,6 @@ window.__MMD_BUNDLED__ = {"kind":"offline_bundle","version":"v4-offline","collec
     const [dollars, frac] = (abs / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).split(".");
     return { sign: neg ? "-" : "", dollars: "$" + dollars, cents: "." + frac };
   }
-  function moneyHeroHtml(cents) {
-    const p = moneyParts(cents);
-    if (!p) return '<span class="hero-money muted">unavailable</span>';
-    return `<span class="hero-money">${p.sign}${p.dollars}<span class="cents">${p.cents}</span></span>`;
-  }
   function moneyShort(cents) {
     const p = moneyParts(cents);
     if (!p) return null;
@@ -3179,7 +3109,7 @@ window.__MMD_BUNDLED__ = {"kind":"offline_bundle","version":"v4-offline","collec
     const date = briefDate();
     return `
     <div class="brief-hero">
-      <p class="brief-greet">${greet} <span class="name">Becca</span></p>
+      <p class="brief-greet">${greet}</p>
       <h1 class="brief-name">Becca</h1>
       <div class="brief-sub">Daily CEO briefing \xB7 ${date} \xB7 Illustrative data</div>
     </div>
@@ -3321,7 +3251,7 @@ window.__MMD_BUNDLED__ = {"kind":"offline_bundle","version":"v4-offline","collec
       ["data", "Data &amp; imports"],
       ["connect", "Connect accounts"]
     ];
-    const sampleBox = state.bundle?.sample ? `<div class="sidebar-sample" id="sampleBanner">Preview, sample data. Import your own exports on the Data &amp; imports page.</div>` : "";
+    const sampleBox = state.bundle?.sample ? `<div class="sidebar-sample" id="sampleBanner">Sample data. Import your own exports on Data &amp; imports.</div>` : "";
     app.innerHTML = `
     <div class="shell">
       <aside class="sidebar">
@@ -3358,25 +3288,13 @@ window.__MMD_BUNDLED__ = {"kind":"offline_bundle","version":"v4-offline","collec
     const snapNote = o.snapshot_last_30d && o.snapshot_last_30d.net_cents != null ? `Kajabi offers page, last 30 days: ${esc2(num2(o.snapshot_last_30d.purchases))} purchases / ${esc2(money2(o.snapshot_last_30d.net_cents))} net. Computed separately and not merged with the export figure.` : "";
     main.innerHTML = `
     ${pageHead("Overview", `Snapshot ${esc2(collected)} \xB7 Eastern dates`)}
-    <section class="hero-net stage-only">
-      <div>
-        <div class="k">All-time net</div>
-        ${moneyHeroHtml(o.all_time_net_cents)}
-        <div class="s">Gross ${esc2(money2(o.all_time_gross_cents))}, refunds ${esc2(money2(o.all_time_refund_cents))} \xB7 snapshot ${esc2(collected)}</div>
-      </div>
-      <div class="hero-side">
-        <div class="item"><div class="k">${o.year} net</div><div class="v">${esc2(moneyShort(o.year_net_cents))}</div></div>
-        <div class="item"><div class="k">Last 30 days</div><div class="v">${esc2(moneyShort(o.last_30d_net_cents))}</div></div>
-      </div>
-    </section>
-    <div class="kpi-strip paper-only">
+    <div class="kpi-strip">
       <div class="kpi"><div class="k">All-time net</div><div class="v accent">${esc2(moneyShort(o.all_time_net_cents))}</div><div class="s">Gross ${esc2(money2(o.all_time_gross_cents))}</div></div>
       <div class="kpi"><div class="k">${o.year} net</div><div class="v">${esc2(moneyShort(o.year_net_cents))}</div><div class="s">Year to date</div></div>
       <div class="kpi"><div class="k">Last 30 days</div><div class="v">${esc2(moneyShort(o.last_30d_net_cents))}</div><div class="s">${num2(o.last_30d_txn_count)} transactions</div></div>
       <div class="kpi"><div class="k">Refunds</div><div class="v">${esc2(moneyShort(o.all_time_refund_cents))}</div><div class="s">All-time, excluded from net</div></div>
     </div>
     <div class="stat-row">
-      <div class="stat stage-only"><div class="k">Refunds</div><div class="v accent">${esc2(moneyShort(o.all_time_refund_cents))}</div><div class="s">All-time, excluded from net</div></div>
       <div class="stat"><div class="k">Unique customers</div><div class="v">${esc2(num2(o.unique_customers_combined == null ? o.unique_booked_customers : o.unique_customers_combined))}</div><div class="s">${customersSub}</div></div>
       <div class="stat"><div class="k">FYF $33 charges</div><div class="v">${esc2(num2(o.fyf_paid_33))}</div><div class="s">${esc2(money2(o.fyf_paid_33_cents))} \xB7 offer page on FYF tab</div></div>
       <div class="stat"><div class="k">Contacts</div><div class="v">${o.contacts == null ? "\u2014" : esc2(num2(o.contacts))}</div>${contactsSub}</div>
